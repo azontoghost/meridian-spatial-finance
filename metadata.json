@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Spatial Finance",
+  "description": "An empirical climate finance research workbench for asset-level satellite physical shock pricing, Extreme Value Theory tail-risk aggregation, causal econometric local projections, and reproducible Python, R, and Stata pipelines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

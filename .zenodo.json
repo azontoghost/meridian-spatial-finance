@@ -1,0 +1,21 @@
+{
+  "title": "Meridian Spatial Finance: Reproducible Python + R + Stata Pipeline and Interactive Research Workbench",
+  "upload_type": "software",
+  "description": "Polyglot Python, R, and Stata research toolkit linking 120 facility coordinates to 40 listed corporate parents, standardizing 20-year NASA POWER wet-bulb anomalies, calibrating Generalized Pareto tail risks, and estimating high-dimensional fixed-effects local projections.",
+  "creators": [
+    {
+      "name": "Sarkodie, Samuel Asumadu",
+      "affiliation": "Independent Researcher",
+      "orcid": "0000-0001-5035-5983"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "spatial finance",
+    "climate risk",
+    "extreme value theory",
+    "earth observation",
+    "econometrics"
+  ],
+  "access_right": "open"
+}

@@ -1,0 +1,66 @@
+name: Deploy Meridian Workbench to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install Python ingestion dependencies
+        run: pip install pandas numpy pyarrow requests
+
+      - name: Generate live registry and 14-day NASA POWER global shock monitor
+        run: |
+          python pipeline/python/01_assets.py --mode auto
+          python pipeline/python/06_daily_monitor.py --mode auto
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install Node dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Typecheck & build GitHub Pages bundle
+        env:
+          VITE_BASE_PATH: "/${{ github.event.repository.name }}/"
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

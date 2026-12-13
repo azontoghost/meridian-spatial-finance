@@ -1,0 +1,25 @@
+name: Daily Global Physical Shock Monitor Verification
+
+on:
+  workflow_dispatch:
+
+jobs:
+  refresh-monitor-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install pipeline dependencies
+        run: pip install pandas numpy pyarrow requests
+      - name: Refresh 14-day NASA POWER global physical shock monitor (build artifact only)
+        run: |
+          python pipeline/python/01_assets.py --mode auto
+          python pipeline/python/06_daily_monitor.py --mode live
+      - name: Upload ephemeral monitor JSON artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-shock-monitor-json
+          path: public/data/live_shock_monitor.json
+          retention-days: 7

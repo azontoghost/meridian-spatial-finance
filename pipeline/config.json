@@ -1,0 +1,12 @@
+{
+  "start_date": "2019-01-01",
+  "end_date": "2024-12-31",
+  "baseline_start": "2005-01-01",
+  "baseline_end": "2024-12-31",
+  "hazard_feed": "era5_wetbulb",
+  "buffer_km": 2.5,
+  "spatial_cutoff_km": 800.0,
+  "gpd_threshold_percentile": 95,
+  "tail_indicator_percentile": 99,
+  "horizons": [-5, -4, -3, -2, -1, 0, 1, 2, 3, 5, 7, 10, 15, 20]
+}
