@@ -749,6 +749,42 @@ def export_web_bundle(
     out_path.write_text(json.dumps(bundle, indent=2), encoding="utf-8")
     print(f"[Stage 05] Wrote upgraded empirical web bundle ({len(assets_out)} assets, {len(parents_out)} firms) -> {out_path}")
 
+    # Export compact 40-firm LaTeX registry summary table for Supporting Information
+    def _tex_esc(s: str) -> str:
+        return s.replace("&", r"\&").replace("%", r"\%").replace("_", r"\_")
+
+    reg_labels = {
+        "north_america": "N. America",
+        "europe": "Europe",
+        "asia_pacific": "Asia-Pacific",
+        "latin_america": "Lat. America",
+        "mea": "MEA",
+    }
+    rows_tex = []
+    for p in sorted(parents_out, key=lambda x: (-x["p95ShockZ"], x["ticker"])):
+        n_f_assets = sum(1 for a in assets_out if a["parentId"] == p["id"])
+        ins_pct = int(round(p["propertyInsuranceRatio"] * 100))
+        reg_lbl = reg_labels.get(p["region"], p["region"])
+        rows_tex.append(
+            f"{_tex_esc(p['ticker'])} & {_tex_esc(p['name'])} & {_tex_esc(p['sector'])} & {reg_lbl} & {n_f_assets} & {p['meanShockZ']:+.2f} & {p['p95ShockZ']:.2f} & {p['tail99Days']} & {ins_pct}\\% \\\\"
+        )
+    tex_lines = [
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{Complete 40-Firm Sample Registry, 20-Year Standardized Shock Exposure, and Insurance Coverage (2019--2024)}",
+        r"\label{tab:firm_registry}",
+        r"\resizebox{\linewidth}{!}{%",
+        r"\begin{tabular}{llllccccc}",
+        r"\toprule",
+        r"Ticker & Corporate Parent & Industrial Sector & Region & Assets & Mean $Z$ & P95 $Z$ & Tail99 Days & Insurance \\",
+        r"\midrule",
+        *rows_tex,
+        r"\bottomrule",
+        r"\end{tabular}}",
+        r"\end{table}",
+    ]
+    (TAB_DIR / "tab_firm_registry.tex").write_text("\n".join(tex_lines) + "\n", encoding="utf-8")
+
 
 def main() -> None:
     assets_df = pd.read_parquet(DATA_DIR / "assets_owners.parquet")

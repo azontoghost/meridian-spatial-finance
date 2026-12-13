@@ -18,6 +18,12 @@ dist-ssr/
 *private*
 *confidential*
 *secret*
+*chat*
+*transcript*
+*conversation*
+.gemini/
+.antigravity/
+*.jsonl
 *.pdf
 *.tex
 *.bib

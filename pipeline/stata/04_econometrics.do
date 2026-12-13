@@ -767,11 +767,11 @@ foreach yv in car_h20 rv_h20 downside_stress_bps credit_h20 {
     local stt = cond(`pt'<0.01, "^{***}", cond(`pt'<0.05, "^{**}", cond(`pt'<0.10, "^{*}", "")))
     local fnm : display %12.0gc `nmh'
     local fnm = trim("`fnm'")
-    local c1_wb "`c1_wb' & `fbw'`stw'"
+    local c1_wb "`c1_wb' & \$`fbw'`stw'\$"
     local c2_wb "`c2_wb' & (`fsw')"
-    local c1_pr "`c1_pr' & `fbp'`stp'"
+    local c1_pr "`c1_pr' & \$`fbp'`stp'\$"
     local c2_pr "`c2_pr' & (`fsp')"
-    local c1_th "`c1_th' & `fbt'`stt'"
+    local c1_th "`c1_th' & \$`fbt'`stt'\$"
     local c2_th "`c2_th' & (`fst')"
     local ns_mh "`ns_mh' & `fnm'"
 
