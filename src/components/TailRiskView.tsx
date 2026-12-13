@@ -126,8 +126,8 @@ export const TailRiskView: React.FC<TailRiskViewProps> = ({
               </div>
             </div>
 
-            <div className="min-w-[175px] sm:border-l sm:border-[#cfc8bc] dark:sm:border-[#2e2e33] sm:pl-5">
-              <div className="flex items-center justify-between text-xs">
+            <div className="min-w-[210px] sm:border-l sm:border-[#cfc8bc] dark:sm:border-[#2e2e33] sm:pl-5">
+              <div className="flex items-center justify-between gap-3 text-xs">
                 <label
                   htmlFor="spdep-slider"
                   className="font-medium text-[#4a4640] dark:text-[#c7c4bc]"

@@ -312,7 +312,7 @@ export const EconometricsView: React.FC<EconometricsViewProps> = ({
             </h1>
             <div className="mt-1.5 text-xs font-mono text-[#5a544c] dark:text-[#a8a59e]">
               R<sub>i,t+h</sub> = &beta;<sub>h</sub> &middot; Shock<sub>i,t</sub> + &gamma;X
-              <sub>i,t</sub> + &alpha;<sub>i,m</sub> + &delta;<sub>s,t</sub> + &varepsilon;
+              <sub>i,t</sub> + &alpha;<sub>i,m</sub> + &delta;<sub>s,t</sub> + ε
               <sub>i,t</sub> &nbsp;&nbsp;(h &isin; [&minus;5, +20] trading days)
             </div>
           </div>
@@ -329,7 +329,7 @@ export const EconometricsView: React.FC<EconometricsViewProps> = ({
         </div>
 
         {/* 3-Column Specification Selector */}
-        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="mt-4 grid grid-cols-1 xl:grid-cols-3 gap-4">
           <div>
             <div className="text-xs font-medium text-[#5a544c] dark:text-[#a8a59e] mb-1.5">
               Dependent Variable
@@ -346,7 +346,7 @@ export const EconometricsView: React.FC<EconometricsViewProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => onUpdateConfig({ dependentVar: opt.id })}
-                  className={`px-2 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-w-0 truncate px-2 py-1.5 text-[11px] font-medium rounded transition-colors cursor-pointer ${
                     config.dependentVar === opt.id
                       ? 'bg-[#9f1d35] dark:bg-[#c81e3a] text-white'
                       : 'text-[#4a4640] dark:text-[#a8a59e] hover:text-[#141414] dark:hover:text-white'
@@ -373,7 +373,7 @@ export const EconometricsView: React.FC<EconometricsViewProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => onUpdateConfig({ feMode: opt.id })}
-                  className={`px-2 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-w-0 truncate px-2 py-1.5 text-[11px] font-medium rounded transition-colors cursor-pointer ${
                     config.feMode === opt.id
                       ? 'bg-[#9f1d35] dark:bg-[#c81e3a] text-white'
                       : 'text-[#4a4640] dark:text-[#a8a59e] hover:text-[#141414] dark:hover:text-white'
@@ -401,7 +401,7 @@ export const EconometricsView: React.FC<EconometricsViewProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => onUpdateConfig({ seMode: opt.id })}
-                  className={`px-2 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-w-0 truncate px-1.5 py-1.5 text-[11px] font-medium rounded transition-colors cursor-pointer ${
                     config.seMode === opt.id
                       ? 'bg-[#9f1d35] dark:bg-[#c81e3a] text-white'
                       : 'text-[#4a4640] dark:text-[#a8a59e] hover:text-[#141414] dark:hover:text-white'
@@ -538,9 +538,9 @@ export const EconometricsView: React.FC<EconometricsViewProps> = ({
               fill={EDITORIAL.obsidian}
               fontFamily={EDITORIAL.fontSerif}
               fontWeight={700}
-              fontSize={12.5}
+              fontSize={12.0}
             >
-              A. Event-Study Impulse Response &amp; Pre-Earnings Drift
+              A. Event-Study Impulse Response
             </text>
 
             {/* Unified Crisp White Legend Box */}

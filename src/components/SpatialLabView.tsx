@@ -553,7 +553,7 @@ export const SpatialLabView: React.FC<SpatialLabViewProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search ticker, parent firm, or facility (e.g., RIO, TSMC, XOM)..."
+                  placeholder="Search ticker, parent firm, or facility (e.g., DUK, NEE, XOM, MT)..."
                   aria-label="Search ticker, corporate parent, or physical facility"
                   className="w-full pl-8 pr-8 py-1.5 text-xs bg-[#f9f8f4] dark:bg-[#0f0f0f] text-[#141414] dark:text-[#f4f3ef] placeholder:text-[#7c756c] border border-[#cfc8bc] dark:border-[#2a2a2e] rounded focus:outline-none focus:border-[#9f1d35] dark:focus:border-[#dc2626]"
                 />
@@ -1354,12 +1354,12 @@ export const SpatialLabView: React.FC<SpatialLabViewProps> = ({
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="border-b border-[#d8d1c5] dark:border-[#2a2a2e] text-[11px] font-semibold text-[#5a544c] dark:text-[#a8a59e]">
-                      <th className="py-2 px-4">Rank</th>
-                      <th className="py-2 px-4">Ticker · Parent</th>
-                      <th className="py-2 px-4">Hotspot Facility</th>
-                      <th className="py-2 px-4 text-right">Portfolio Z</th>
-                      <th className="py-2 px-4 text-right">Max Tw</th>
-                      <th className="py-2 px-4 text-right">Peak Date</th>
+                      <th className="py-2 px-4 whitespace-nowrap">Rank</th>
+                      <th className="py-2 px-4 whitespace-nowrap">Ticker · Parent</th>
+                      <th className="py-2 px-4 whitespace-nowrap">Hotspot Facility</th>
+                      <th className="py-2 px-4 text-right whitespace-nowrap">Portfolio Z</th>
+                      <th className="py-2 px-4 text-right whitespace-nowrap">Max Tw</th>
+                      <th className="py-2 px-4 text-right whitespace-nowrap">Peak Date</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#e2dcd0] dark:divide-[#242428] font-mono tabular-nums">
@@ -1385,13 +1385,13 @@ export const SpatialLabView: React.FC<SpatialLabViewProps> = ({
                         <td className="py-2 px-4 font-sans text-[#4a4640] dark:text-[#c7c4bc]">
                           {entry.hotspot_asset_name} ({entry.hotspot_country})
                         </td>
-                        <td className="py-2 px-4 text-right font-semibold text-[#9f1d35] dark:text-[#f87171]">
+                        <td className="py-2 px-4 text-right font-semibold text-[#9f1d35] dark:text-[#f87171] whitespace-nowrap">
                           +{entry.portfolio_shock_z.toFixed(2)}σ
                         </td>
-                        <td className="py-2 px-4 text-right text-[#141414] dark:text-[#f4f3ef]">
+                        <td className="py-2 px-4 text-right text-[#141414] dark:text-[#f4f3ef] whitespace-nowrap">
                           {entry.max_wb_c.toFixed(1)} °C
                         </td>
-                        <td className="py-2 px-4 text-right text-[#5a544c] dark:text-[#8f8c86]">
+                        <td className="py-2 px-4 text-right text-[#5a544c] dark:text-[#8f8c86] whitespace-nowrap">
                           {entry.peak_date}
                         </td>
                       </tr>

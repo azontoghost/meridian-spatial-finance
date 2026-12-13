@@ -71,36 +71,43 @@ def compute_asset_latest_z(row: pd.Series, mode: str) -> dict[str, Any]:
             latest_wb = tail["wb"].tolist()
             latest_precip = tail["precip"].tolist()
 
-    # Optional live recent-window refresh when requested
-    if mode == "live":
-        end_dt = pd.Timestamp.utcnow().normalize() - pd.Timedelta(days=3)
-        start_dt = end_dt - pd.Timedelta(days=14)
-        params = {
-            "parameters": "T2M_MAX,RH2M,PRECTOTCORR",
-            "community": "RE",
-            "longitude": round(float(row["lon"]), 4),
-            "latitude": round(float(row["lat"]), 4),
-            "start": start_dt.strftime("%Y%m%d"),
-            "end": end_dt.strftime("%Y%m%d"),
-            "format": "JSON",
-        }
-        try:
-            r = requests.get(NASA_POWER_DAILY_URL, params=params, timeout=10)
-            if r.status_code == 200:
-                p = r.json().get("properties", {}).get("parameter", {})
-                tmap = p.get("T2M_MAX", {})
-                rhmap = p.get("RH2M", {})
-                pmap = p.get("PRECTOTCORR", {})
-                valid_dates = [k for k, v in sorted(tmap.items()) if v is not None and float(v) > -900]
-                if valid_dates:
-                    t_arr = np.array([float(tmap[k]) for k in valid_dates])
-                    rh_arr = np.array([float(rhmap.get(k, 60.0)) for k in valid_dates])
-                    latest_wb = stull_wet_bulb(t_arr, rh_arr).tolist()
-                    latest_precip = [max(0.0, float(pmap.get(k, 0.0))) for k in valid_dates]
-                    latest_dates = [f"{k[:4]}-{k[4:6]}-{k[6:8]}" for k in valid_dates]
-                    source = "nasa_power_live_14d"
-        except Exception:
-            pass
+    # Query NASA POWER recent 14-day window when mode == live OR when cache is absent (e.g., CI build)
+    if mode == "live" or (mode == "auto" and not latest_wb):
+        baseline_mean = max(8.0, 26.5 - 0.34 * abs(float(row["lat"])))
+        baseline_std = 2.6
+        candidate_ends = [
+            pd.Timestamp.utcnow().tz_localize(None).normalize() - pd.Timedelta(days=5),
+            pd.Timestamp("2024-12-31"),
+        ]
+        for end_dt in candidate_ends:
+            start_dt = end_dt - pd.Timedelta(days=14)
+            params = {
+                "parameters": "T2M_MAX,RH2M,PRECTOTCORR",
+                "community": "RE",
+                "longitude": round(float(row["lon"]), 4),
+                "latitude": round(float(row["lat"]), 4),
+                "start": start_dt.strftime("%Y%m%d"),
+                "end": end_dt.strftime("%Y%m%d"),
+                "format": "JSON",
+            }
+            try:
+                r = requests.get(NASA_POWER_DAILY_URL, params=params, timeout=10)
+                if r.status_code == 200:
+                    p = r.json().get("properties", {}).get("parameter", {})
+                    tmap = p.get("T2M_MAX", {})
+                    rhmap = p.get("RH2M", {})
+                    pmap = p.get("PRECTOTCORR", {})
+                    valid_dates = [k for k, v in sorted(tmap.items()) if v is not None and float(v) > -900]
+                    if valid_dates:
+                        t_arr = np.array([float(tmap[k]) for k in valid_dates])
+                        rh_arr = np.array([float(rhmap.get(k, 60.0)) for k in valid_dates])
+                        latest_wb = stull_wet_bulb(t_arr, rh_arr).tolist()
+                        latest_precip = [max(0.0, float(pmap.get(k, 0.0))) for k in valid_dates]
+                        latest_dates = [f"{k[:4]}-{k[4:6]}-{k[6:8]}" for k in valid_dates]
+                        source = "nasa_power_live_14d"
+                        break
+            except Exception:
+                continue
 
     if not latest_wb:
         z_peak, wb_peak, p_peak, peak_date = 0.0, baseline_mean, 0.0, "2024-12-31"
