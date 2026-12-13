@@ -2,7 +2,7 @@
 
 **Satellite-Observed Physical Climate Shocks Drive Delayed Global Equity Repricing Ahead of Corporate Filings**
 
-Meridian Spatial Finance is a reproducible polyglot research pipeline (**Python 3.10 + R 4.5.2 + Stata 17 MP + Quarto/XeLaTeX**) paired with an interactive TypeScript/React companion workbench formatted for **Proceedings of the National Academy of Sciences (PNAS)**. It links 120 physical industrial facilities across five world regions to 40 listed corporate parents, standardizes 20-year daily NASA POWER wet-bulb temperature anomalies per facility, models extreme tail exceedances via Generalized Pareto Distributions and spatial weights in R, and estimates causal Mata high-dimensional fixed-effects local projections and 2SLS physical-shock instrumental variables in Stata 17 MP.
+Meridian Spatial Finance is a reproducible polyglot research pipeline (**Python 3.10 + R 4.5.2 + Stata 17 MP + Quarto/XeLaTeX**) paired with an interactive TypeScript/React companion workbench. It links 120 physical industrial facilities across five world regions to 40 listed corporate parents, standardizes 20-year daily NASA POWER wet-bulb temperature anomalies per facility, models extreme tail exceedances via Generalized Pareto Distributions and spatial weights in R, and estimates causal Mata high-dimensional fixed-effects local projections and 2SLS physical-shock instrumental variables in Stata 17 MP.
 
 ## Polyglot Architecture
 
@@ -14,7 +14,6 @@ Meridian Spatial Finance is a reproducible polyglot research pipeline (**Python 
 | **04. Causal HDFE & Multiverse** | Stata 17 MP | `pipeline/stata/04_econometrics.do` | 14-horizon Local Projections, 2SLS IV (`F = 1,114.05`), 32-spec multiverse (`93.8%` negative), 200-perm RI |
 | **05. Publication Figures & Web JSON** | Python 3.10 | `pipeline/python/05_generate_figures.py` | Six 300 DPI PNAS figures (`fig01`–`fig04`, `figS1`–`figS2`) + web companion data bundle |
 | **06. Daily Global Shock Monitor** | Python 3.10 | `pipeline/python/06_daily_monitor.py` | Automated Top-10 exposed firms feed (`.github/workflows/daily-shock-monitor.yml`) |
-| **07. PNAS Package & Slides** | Quarto + XeLaTeX | `paper/pnas_manuscript.qmd` | Research Report, Supporting Information Appendix, and Revealjs seminar deck |
 
 ## Reproducing & Testing
 
