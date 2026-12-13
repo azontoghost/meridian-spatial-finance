@@ -1,5 +1,8 @@
 # Meridian Spatial Finance
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25156857.svg)](https://doi.org/10.5281/zenodo.25156857)
+[![Live Workbench](https://img.shields.io/badge/Workbench-Live_GitHub_Pages-0f4c5c)](https://azontoghost.github.io/meridian-spatial-finance/)
+
 **Satellite-Observed Physical Climate Shocks Drive Delayed Global Equity Repricing Ahead of Corporate Filings**
 
 Meridian Spatial Finance is a reproducible polyglot research pipeline (**Python 3.10 + R 4.5.2 + Stata 17 MP + Quarto/XeLaTeX**) paired with an interactive TypeScript/React companion workbench. It links 120 physical industrial facilities across five world regions to 40 listed corporate parents, standardizes 20-year daily NASA POWER wet-bulb temperature anomalies per facility, models extreme tail exceedances via Generalized Pareto Distributions and spatial weights in R, and estimates causal Mata high-dimensional fixed-effects local projections and 2SLS physical-shock instrumental variables in Stata 17 MP.
@@ -60,13 +63,28 @@ The workbench supports code-split lazy views, a 60-second 3-step Research Walkth
 - **Affiliation:** Independent Researcher
 - **Email:** [asumadusarkodiesamuel@yahoo.com](mailto:asumadusarkodiesamuel@yahoo.com)
 - **ORCID:** [https://orcid.org/0000-0001-5035-5983](https://orcid.org/0000-0001-5035-5983)
+- **Zenodo Concept DOI (All Versions):** [https://doi.org/10.5281/zenodo.25156857](https://doi.org/10.5281/zenodo.25156857)
+- **Zenodo Version DOI (`v1.0.1`):** [https://doi.org/10.5281/zenodo.25156858](https://doi.org/10.5281/zenodo.25156858)
 
 ```bibtex
+@software{sarkodie2026meridian_software,
+  author    = {Sarkodie, Samuel Asumadu},
+  title     = {Meridian Spatial Finance: Reproducible Python + R + Stata Pipeline and Interactive Research Workbench},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  version   = {v1.0.1},
+  doi       = {10.5281/zenodo.25156858},
+  url       = {https://doi.org/10.5281/zenodo.25156858}
+}
+
 @article{sarkodie2026spatial,
   author  = {Sarkodie, Samuel Asumadu},
   title   = {Satellite-Observed Physical Climate Shocks Drive Delayed Global Equity Repricing Ahead of Corporate Filings},
-  journal = {Proceedings of the National Academy of Sciences (Working Paper)},
+  journal = {Working Paper},
   year    = {2026},
+  doi     = {10.5281/zenodo.25156857},
+  url     = {https://doi.org/10.5281/zenodo.25156857},
   note    = {Independent Researcher; ORCID: 0000-0001-5035-5983; Email: asumadusarkodiesamuel@yahoo.com}
 }
 ```

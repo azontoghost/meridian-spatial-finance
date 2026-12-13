@@ -9,8 +9,18 @@ authors:
     orcid: "https://orcid.org/0000-0001-5035-5983"
 type: software
 license: MIT
-version: "1.0.0"
-date-released: "2026-12-12"
+version: "1.0.1"
+date-released: "2026-12-13"
+doi: "10.5281/zenodo.25156857"
+repository-code: "https://github.com/azontoghost/meridian-spatial-finance"
+url: "https://azontoghost.github.io/meridian-spatial-finance/"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25156857"
+    description: "Concept DOI (all versions) on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25156858"
+    description: "Version v1.0.1 archived software DOI on Zenodo"
 keywords:
   - spatial finance
   - physical climate risk
