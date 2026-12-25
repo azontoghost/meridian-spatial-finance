@@ -740,7 +740,7 @@ export default function App() {
       <footer className="border-t border-[#cfc8bc] dark:border-[#242428] bg-[#f3efe8] dark:bg-[#141414] mt-8">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#5a544c] dark:text-[#8f8c86]">
           <span>
-            Meridian Spatial Finance · Samuel Asumadu Sarkodie (Independent Researcher · ORCID: 0000-0001-5035-5983)
+            Meridian Spatial Finance · Samuel Asumadu Sarkodie (El99Link Research and Technologies LTD, Kumasi, Ghana · ORCID: 0000-0001-5035-5983)
           </span>
           <div className="flex items-center gap-4">
             <button

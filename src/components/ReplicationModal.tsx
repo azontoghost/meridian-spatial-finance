@@ -73,7 +73,7 @@ author:
     orcid: "0000-0001-5035-5983"
     corresponding: true
     affiliation:
-      - name: "Independent Researcher"
+      - name: "El99Link Research and Technologies LTD, Kumasi, Ghana"
 format:
   pdf:
     documentclass: article

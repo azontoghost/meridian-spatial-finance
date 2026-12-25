@@ -119,7 +119,7 @@ def test_pnas_manuscript_compliance_and_numeric_sync() -> None:
 
     # Author metadata & dual classifications
     assert "Samuel Asumadu Sarkodie" in qmd_text
-    assert "Independent Researcher" in qmd_text
+    assert "El99Link Research and Technologies LTD, Kumasi, Ghana" in qmd_text
     assert "asumadusarkodiesamuel@yahoo.com" in qmd_text
     assert "0000-0001-5035-5983" in qmd_text
     assert "Social Sciences (Economic Sciences)" in qmd_text

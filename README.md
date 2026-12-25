@@ -60,7 +60,7 @@ The workbench supports code-split lazy views, a 60-second 3-step Research Walkth
 ## Author & Citation
 
 - **Corresponding Author:** Samuel Asumadu Sarkodie
-- **Affiliation:** Independent Researcher
+- **Affiliation:** El99Link Research and Technologies LTD, Kumasi, Ghana
 - **Email:** [asumadusarkodiesamuel@yahoo.com](mailto:asumadusarkodiesamuel@yahoo.com)
 - **ORCID:** [https://orcid.org/0000-0001-5035-5983](https://orcid.org/0000-0001-5035-5983)
 - **Zenodo Concept DOI (All Versions):** [https://doi.org/10.5281/zenodo.25156857](https://doi.org/10.5281/zenodo.25156857)
@@ -85,6 +85,6 @@ The workbench supports code-split lazy views, a 60-second 3-step Research Walkth
   year    = {2026},
   doi     = {10.5281/zenodo.25156857},
   url     = {https://doi.org/10.5281/zenodo.25156857},
-  note    = {Independent Researcher; ORCID: 0000-0001-5035-5983; Email: asumadusarkodiesamuel@yahoo.com}
+  note    = {El99Link Research and Technologies LTD, Kumasi, Ghana; ORCID: 0000-0001-5035-5983; Email: asumadusarkodiesamuel@yahoo.com}
 }
 ```

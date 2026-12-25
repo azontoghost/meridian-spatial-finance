@@ -414,7 +414,7 @@ export function generateBibtexCitation(config: WorkbenchConfig): string {
   return `@techreport{sarkodie2026spatial,
   author      = {Sarkodie, Samuel Asumadu},
   title       = {Asset-Level Satellite Physical Shocks, Extreme Value Tail Risk, and Equity Pricing Prior to Earnings Disclosure (${feedShort})},
-  institution = {Independent Researcher},
+  institution = {El99Link Research and Technologies LTD, Kumasi, Ghana},
   year        = {2026},
   note        = {ORCID: 0000-0001-5035-5983; Email: asumadusarkodiesamuel@yahoo.com; Buffer: ${config.bufferKm.toFixed(1)} km; GPD Threshold: ${config.gpdThresholdPercentile}th pct; SE: ${config.seMode}}
 }`;
